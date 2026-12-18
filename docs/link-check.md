@@ -10,8 +10,12 @@ node scripts/link-check.mjs
 
 The routine scans every `.md` and `.html` file in the folder (and in `docs/` and `data/`) for local references:
 
-- Markdown links to files: `[text](relative.md)` or `[text](relative.html)`.
-- HTML links to local files: `href="relative.html"` or `src="relative.png"` etc.
+- Markdown links to files: `[text](apps-guide.md)` or `[text](checklists-guide.md)` — these show the link syntax; real links use relative paths to existing files.
+- HTML links to local files (code block example):
+  ```html
+  <a href="apps-guide.md">Apps Guide</a>
+  <img src="apps-guide.md" alt="example">
+  ```
 - Bare paths mentioned in plain text are ignored (only links are checked).
 
 For each local link, it resolves the path relative to the file containing the link. If the target file does not exist, the link is reported as broken. The routine also checks that all files are valid (basic HTML parse via regex for anchor presence is not required).
@@ -43,8 +47,8 @@ Exit code is `0` if there are no broken links, otherwise `1`.
 
 ## How to add a local link
 
-- In Markdown: `[Apps Guide](docs/apps-guide.md)`
-- In HTML: `<a href="docs/apps-guide.md">Apps Guide</a>`
+- In Markdown: `[Apps Guide](apps-guide.md)`
+- In HTML: `<a href="apps-guide.md">Apps Guide</a>`
 
 Always use relative paths from the containing file. The routine resolves them relative to the file, so a link from the root README to `docs/apps-guide.md` must use exactly that path.
 

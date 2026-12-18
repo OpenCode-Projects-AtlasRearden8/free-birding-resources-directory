@@ -2,6 +2,7 @@
   "name": "free-birding-resources",
   "version": "1.0.0",
   "description": "Free birding resources directory for budget-conscious birders",
+  "type": "module",
   "scripts": {
     "test": "node --test tests/link-check.test.js"
   }
