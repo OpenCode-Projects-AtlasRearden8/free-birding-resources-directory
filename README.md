@@ -18,13 +18,13 @@ All resources are free (not freemium). No API keys required. Everything lives lo
 ```bash
 open index.html
 ```
-or double-click `index.html` in your browser. This page lists every entry and links into each one.
+or double-click `index.html` in your browser. This page lists every entry and links into each section.
 
-### 2. Add a new free resource (one-line Markdown)
+### 2. Add a new free resource
 ```bash
 mkdir -p docs/data
-cat > docs/data/<new-app-name>.md << 'EOF'
-# <app title>
+cat > docs/data/<new-resource-name>.md << 'EOF'
+# <resource title>
 
 Platform: ...
 Region coverage: ...
@@ -32,34 +32,38 @@ Data export: ...
 Offline capability: ...
 EOF
 ```
-Then commit the file. See `scripts/link-check.mjs` to verify all links resolve after adding.
+Then run the link-check routine to verify your new links resolve.
 
 ### 3. Link-check routine
 ```bash
 node scripts/link-check.mjs
 ```
-It scans every `.md` and `.html` file for broken URLs and reports missing local references.
+It scans every `.md` and `.html` file for broken links and reports missing local references. Exit code `0` means all links are valid.
 
 ### 4. Run automated tests
 ```bash
-npm install          # installs node --test runner
-npm test             # runs tests/unit.test.js with node --test
+npm test             # runs tests/link-check.test.js with node --test
 ```
 
-## How to use
+## How to use each section
 
-- **Apps** → pick a free mobile app (e.g., Merlin Bird ID, eBird Lite).
-- **Checklists** → pick a regional PDF or CSV checklist (e.g., Indiana Spring Checklist).
-- **Migration alerts** → filter by species and date range.
-- **Citizen science** → find projects like eBird observations, iNaturalist, Audubon.
-- **Hotspots** → public maps showing where birds are seen; download for offline use.
+- **Apps** → pick a free mobile app (Merlin Bird ID, eBird Mobile, BirdNet, iNaturalist, Audubon Bird Guide, Birdfy).
+- **Checklists** → pick a regional PDF or CSV checklist (Indiana spring, Ohio Lake Erie, Michigan Tawas Point).
+- **Migration alerts** → check BirdCast forecasts, eBird bar charts, or regional listservs.
+- **Citizen science** → contribute observations to eBird, iNaturalist, Audubon counts, or Xeno-Canto.
+- **Hotspots** → public maps showing where birds are seen; download maps for offline use.
 
-All pages are static HTML served from this folder. No server setup needed beyond opening the folder in a browser.
+All pages are static HTML and Markdown served from this folder. No server setup needed — just open the folder in a browser. Everything works offline after the initial download.
+
+## Printable resources
+
+- **Life-list starter** — one-page starter life list you can print and fill by hand (`docs/life-list-starter.md`).
+- **Ethics reminder card** — birding ethics one-pager to carry in your bag (`docs/ethics-card.md`).
 
 ## Credits & Contact
 
-This project is built by **Asdale Dynamics, LLC**. For questions, contact the team at dylanasdale.github.io or via email. All code is open source under the MIT license.
+This project is built by **Asdale Dynamics, LLC** (Indiana). Credit: Asdale Dynamics, LLC.
 
----
-*Copyright (c) 2026 Asdale Dynamics, LLC.*
-Credit: Asdale Dynamics, LLC.
+Copyright (c) 2026 Asdale Dynamics, LLC. All content is open source under the MIT license — see `LICENSE`.
+
+Plain English. No rarity promises. No subscriptions required.
