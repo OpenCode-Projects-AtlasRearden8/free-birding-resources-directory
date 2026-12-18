@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FreeBirding Resources Directory</title>
+<style>
+  :root { --bg:#ffffff; --panel:#f6f8fb; --ink:#1f2937; --line:#d1d5db; --accent:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  header { background: #f8fafc; border-bottom: 1px solid var(--line); padding: 1.25rem 1rem; }
+  header h1 { font-size: 1.5rem; margin: 0 0 0.5rem 0; font-weight: 700; }
+  header p.sub { margin: 0; font-size: 0.95rem; color: #4b5563; }
+  .container { max-width: 980px; margin: 0 auto; padding: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem; background: var(--panel); }
+  .card h2 { margin-top: 0; font-size: 1rem; font-weight: 700; }
+  .card p { margin: 0.5rem 0 0; font-size: 0.9rem; color: #4b5563; }
+  .card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .card a:hover { text-decoration: underline; }
+  .section { margin-top: 2rem; }
+  .section h3 { font-size: 1.1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; margin-bottom: 1rem; }
+  ol.steps { list-style: decimal inside; padding-left: 0.5rem; }
+  ol.steps li { margin-bottom: 0.5rem; }
+  pre.copy { background: #eef2f7; border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; overflow-x: auto; }
+  footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; font-size: 0.8rem; color: #6b7280; }
+  .badge { display:inline-block; font-size: 0.72rem; background: #dbeafe; color: #1e40af; border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>FreeBirding Resources Directory</h1>
+  <p class="sub">Free birding apps, regional checklists, migration alerts, citizen-science projects &amp; public hotspot maps — budget-friendly, no subscriptions, plain English.</p>
+</header>
+
+<div class="container">
+  <div class="grid">
+    <article class="card">
+      <h2>Free Birding Apps <span class="badge">apps</span></h2>
+      <p>Merlin Bird ID, eBird Mobile, BirdNet, iNaturalist, Audubon Bird Guide, Birdfy. Platform, region, data export, offline.</p>
+      <a href="docs/apps-guide.md">Open apps guide &rarr;</a>
+    </article>
+    <article class="card">
+      <h2>Regional Checklists <span class="badge">checklists</span></h2>
+      <p>Indiana spring, Ohio Lake Erie, Michigan Tawas Point. Download, print, export.</p>
+      <a href="docs/checklists-guide.md">Open checklists guide &rarr;</a>
+    </article>
+    <article class="card">
+      <h2>Migration Alerts <span class="badge">migration</span></h2>
+      <p>BirdCast forecasts, eBird bar charts, regional listservs. Free migration timing.</p>
+      <a href="docs/migration-guide.md">Open migration guide &rarr;</a>
+    </article>
+    <article class="card">
+      <h2>Citizen Science <span class="badge">citizen-science</span></h2>
+      <p>eBird, iNaturalist, Audubon counts, Xeno-Canto. Contribute sightings.</p>
+      <a href="docs/citizen-science.md">Open citizen-science guide &rarr;</a>
+    </article>
+    <article class="card">
+      <h2>Public Hotspot Maps <span class="badge">hotspots</span></h2>
+      <p>eBird Explore Hotspots, iNaturalist map, state trail maps. Download offline.</p>
+      <a href="docs/hotspots-guide.md">Open hotspots guide &rarr;</a>
+    </article>
+  </div>
+
+  <section class="section">
+    <h3>Usage (copy-paste commands)</h3>
+    <ol class="steps">
+      <li>Open the homepage in any browser:
+<pre class="copy">open index.html</pre>
+      </li>
+      <li>Add a new free resource:
+<pre class="copy">mkdir -p docs/data
+cat > docs/data/<new-resource-name>.md << 'EOF'
+# &lt;title&gt;
+Platform: ...
+Region coverage: ...
+Data export: ...
+Offline capability: ...
+EOF</pre>
+      </li>
+      <li>Run the link-check routine:
+<pre class="copy">node scripts/link-check.mjs</pre>
+      </li>
+      <li>Run automated tests:
+<pre class="copy">npm test</pre>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h3>Printable Resources</h3>
+    <ul>
+      <li><a href="docs/life-list-starter.md">Life-list starter</a> — one-page starter life list.</li>
+      <li><a href="docs/ethics-card.md">Ethics reminder card</a> — birding ethics one-pager.</li>
+      <li><a href="docs/link-check.md">Link-check routine</a> — how to verify links locally.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Built by <strong>Asdale Dynamics, LLC</strong> (Indiana). Credit: Asdale Dynamics, LLC.</p>
+    <p>Copyright (c) 2026 Asdale Dynamics, LLC. Licensed under MIT — see LICENSE.</p>
+    <p>Plain English, no rarity promises, no subscriptions required.</p>
+  </footer>
+</div>
+
+</body>
+</html>
